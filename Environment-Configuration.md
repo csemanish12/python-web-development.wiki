@@ -53,7 +53,7 @@ We can also update multiple keys at once using update method of dictionary
 ```python
 app.config.update(
     TESTING=True,
-    SECRET_KEY=b'_5#y2L"F4Q8z\n\xec]/'
+    SECRET_KEY='somesecretkey'
 )
 ```
 
@@ -61,7 +61,7 @@ app.config.update(
 - DEBUG
 - TESTING
 - SERVER_NAME
-
+- etc
 
 # Different Approach For Environment Configuration
 
@@ -71,17 +71,24 @@ We can create a file for each type of environment such as development.py, produc
 
 ```python
 app = Flask(__name__)
-app.config.from_object('config.development')
+app.config.from_object('config.default')
 app.config.from_envvar('CONFIGURATION_FILE')
 ```
-This first loads the configuration from the "config.development" module and then overrides the values with the contents of the file the CONFIGURATION_FILE environment variable points to.
+This first loads the configuration from the "config.default" file and then overrides the values with the contents of the file that the  environment variable "CONFIGURATION_FILE" points to.
 
 Example of configuration files
 
-development.py
+default.py
 ```python
 JWT_SECRET_KEY = 'mysecretkey'
 SQLALCHEMY_DATABASE_URI = 'postgresql://snc:csit@localhost/csit-snc'
+
+```
+development.py
+```python
+DEBUG = True
+SQLALCHEMY_ECHO = True
+CUSTOM_VARIABLE = 'development'
 
 ```
 ### Note: The configuration files themselves are actual Python files. Only values in uppercase are stored in the config object later on. So make sure to use uppercase letters for your config keys.
