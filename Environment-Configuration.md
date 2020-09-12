@@ -5,6 +5,7 @@
 - Test
 - Staging
 - Production
+
 These are some of the common environment names but there can be a limitless number and each organization has their own configuration.
 
 # why do we need environments?
@@ -12,19 +13,19 @@ We can’t get to the “why” of testing environments, without mentioning the 
 ## Local Environment:
 - This is used by developers for building features.
 ## Development environment
-- This is Used by the developers.
+- This is used by the developers.
 - Developers use this environment to—hopefully—unit test their code before it gets to the next stage.
 ## QA/Testing Environment
-- This environment is used by testers, QA analysts or other testing professionals.
+- This environment is used by testers, QA analysts, or other testing professionals.
 - They use this environment end-to-end testing, load testing, integration testing, etc.
 ## Staging environment
-- This is basically a copy of the production environment.
-- The reason this environment is copy of production is to validate that the application will run as intended after its deployment.
+- This is a copy of the production environment.
+- The reason this environment is a copy of production is to validate that the application will run as intended after its deployment.
 ## Production Environment
-- This is used be end users.
+- This is used by end-users.
 
 # Environment Configuration
-We need to properly configure a development, test or production environment so that our application can run smoothly.
+We need to properly configure a development, test, or production environment so that our application can run smoothly.
 
 # Basic Configuration
 - The Flask usually requires the configuration to be available when the application starts up.
@@ -70,7 +71,7 @@ app = Flask(__name__)
 app.config.from_object('config.development')
 app.config.from_envvar('CONFIGURATION_FILE')
 ```
-This first loads the configuration from the config.development module and then overrides the values with the contents of the file the CONFIGURATION_FILE environment variable points to.
+This first loads the configuration from the "config.development" module and then overrides the values with the contents of the file the CONFIGURATION_FILE environment variable points to.
 
 Example of configuration files
 
@@ -80,11 +81,11 @@ JWT_SECRET_KEY = 'mysecretkey'
 SQLALCHEMY_DATABASE_URI = 'postgresql://snc:csit@localhost/csit-snc'
 
 ```
-Note: The configuration files themselves are actual Python files. Only values in uppercase are actually stored in the config object later on. So make sure to use uppercase letters for your config keys.
+Note: The configuration files themselves are actual Python files. Only values in uppercase are stored in the config object later on. So make sure to use uppercase letters for your config keys.
 
 
 ## Configuring from Environment Variables
-Now that we have separated out our configuration values according to our environment,
+Now that we have separated our configuration values according to our environment,
 there is still an issue. Our configuration values are exposed.
 
 Solution: We can use configuration files in conjunction with environment variables to control our configuration values directly from the environment.
@@ -94,7 +95,7 @@ Environment variables can be set on Linux or OS X with the export command in the
 $ export JWT_SECRET_KEY='5f352379324c22463451387a0aec5d2f'
 $ export CONFIGURATION_FILE = config/development.py
 ```
-Once it is added in our environment, we can access this variable using os module and our configuration file will look like this
+Once it is added in our environment, we can access this variable using the "os" module and our configuration file will look like this
 
 ```python
 import os
