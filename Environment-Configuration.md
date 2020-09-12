@@ -10,6 +10,9 @@ These are some of the common environment names but there can be a limitless numb
 
 # why do we need environments?
 We can’t get to the “why” of testing environments, without mentioning the “what.” Meaning, before we cover the reasons why several environments are needed, we need to understand what the types of testing environments are.
+
+![Environments](environments.jpg)
+
 ## Local Environment:
 - This is used by developers for building features.
 ## Development environment
