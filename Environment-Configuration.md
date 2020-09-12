@@ -25,7 +25,7 @@ We can’t get to the “why” of testing environments, without mentioning the 
 - This is used by end-users.
 
 # Environment Configuration
-We need to properly configure a development, test, or production environment so that our application can run smoothly.
+We need to properly configure the development, test, or production environment so that our application can run smoothly.
 
 # Basic Configuration
 - The Flask usually requires the configuration to be available when the application starts up.
