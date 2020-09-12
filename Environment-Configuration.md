@@ -26,3 +26,40 @@ We can’t get to the “why” of testing environments, without mentioning the 
 # Environment Configuration
 We need to properly configure a development, test or production environment so that our application can run smoothly.
 
+# Basic Configuration
+- The Flask usually requires the configuration to be available when the application starts up.
+- You can hard code the configuration in the code.
+
+```python
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://snc:csit@localhost/csit-snc'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['JWT_SECRET_KEY'] = 'secret'
+```
+Flask has an attribute called config, which is a subclass of dictionary, for keeping track of configuration values.
+This is used by extensions such as jwt, sqlalchemy to store their configuration values.
+We can also keep our own custom configuration in here.
+
+config object can be manipulated(modified) like any other dictionary type objects.
+```python
+app.config['JWT_SECRET_KEY'] = 'secret'
+```
+
+We can also update multiple keys at once using update method of dictionary
+```python
+app.config.update(
+    TESTING=True,
+    SECRET_KEY=b'_5#y2L"F4Q8z\n\xec]/'
+)
+```
+
+## Built-in Configuration Values:
+- DEBUG
+- TESTING
+- SERVER_NAME
+
+
+# Different Approach For Environment Configuration
+
+## Configuration from Files 
+  
