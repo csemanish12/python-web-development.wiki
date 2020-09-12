@@ -105,7 +105,7 @@ Environment variables can be set on Linux or OS X with the export command in the
 $ export JWT_SECRET_KEY='5f352379324c22463451387a0aec5d2f'
 $ export CONFIGURATION_FILE=config/development.py
 ```
-### Note: Make sure the above command does not has any spaces before or after '='.
+### Note: Make sure the above command does not has any space before or after '='.
 Once it is added in our environment, we can access this variable using the "os" module and our configuration file will look like this
 
 ```python
