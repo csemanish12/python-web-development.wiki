@@ -102,8 +102,9 @@ Solution: We can use configuration files in conjunction with environment variabl
 We can store our configuration values in the environment which then can be accessed by our application
 Environment variables can be set on Linux or OS X with the export command in the shell before starting the server:
 ```python
-$ export JWT_SECRET_KEY='5f352379324c22463451387a0aec5d2f'
-$ export CONFIGURATION_FILE=config/development.py
+export JWT_SECRET_KEY='5f352379324c22463451387a0aec5d2f'
+export CONFIGURATION_FILE=config/development.py
+export SQLALCHEMY_DATABASE_URI='postgresql://snc:csit@localhost/csit_snc'
 ```
 ### Note: Make sure the above command does not has any space before or after '='.
 Once it is added in our environment, we can access this variable using the "os" module and our configuration file will look like this
