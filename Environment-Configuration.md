@@ -78,13 +78,13 @@ This first loads the configuration from the "config.default" file and then overr
 
 Example of configuration files
 
-default.py
+config/default.py
 ```python
 JWT_SECRET_KEY = 'mysecretkey'
 SQLALCHEMY_DATABASE_URI = 'postgresql://snc:csit@localhost/csit_snc'
 
 ```
-development.py
+config/development.py
 ```python
 DEBUG = True
 SQLALCHEMY_ECHO = True
@@ -109,9 +109,11 @@ export SQLALCHEMY_DATABASE_URI='postgresql://snc:csit@localhost/csit_snc'
 ### Note: Make sure the above command does not has any space before or after '='.
 Once it is added in our environment, we can access this variable using the "os" module and our configuration file will look like this
 
+config/default.py
 ```python
 import os
 JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY')
+SQLALCHEMY_DATABASE_URI = os.environ.get('SQLALCHEMY_DATABASE_URI')
 
 ```
 You can find the implementation over this [commit](https://github.com/csemanish12/python-web-development/commit/8a706904fb812ab48619de11d05384f112539e42)
