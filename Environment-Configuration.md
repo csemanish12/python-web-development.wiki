@@ -62,4 +62,43 @@ app.config.update(
 # Different Approach For Environment Configuration
 
 ## Configuration from Files 
-  
+Configuration becomes more manageable when we store it in separate files.
+We can create a file for each type of environment such as development.py, production.py, etc
+
+```python
+app = Flask(__name__)
+app.config.from_object('config.development')
+app.config.from_envvar('CONFIGURATION_FILE')
+```
+This first loads the configuration from the config.development module and then overrides the values with the contents of the file the CONFIGURATION_FILE environment variable points to.
+
+Example of configuration files
+
+development.py
+```python
+JWT_SECRET_KEY = 'mysecretkey'
+SQLALCHEMY_DATABASE_URI = 'postgresql://snc:csit@localhost/csit-snc'
+
+```
+Note: The configuration files themselves are actual Python files. Only values in uppercase are actually stored in the config object later on. So make sure to use uppercase letters for your config keys.
+
+
+## Configuring from Environment Variables
+Now that we have separated out our configuration values according to our environment,
+there is still an issue. Our configuration values are exposed.
+
+Solution: We can use configuration files in conjunction with environment variables to control our configuration values directly from the environment.
+We can store our configuration values in the environment which then can be accessed by our application
+Environment variables can be set on Linux or OS X with the export command in the shell before starting the server:
+```python
+$ export JWT_SECRET_KEY='5f352379324c22463451387a0aec5d2f'
+$ export CONFIGURATION_FILE = config/development.py
+```
+Once it is added in our environment, we can access this variable using os module and our configuration file will look like this
+
+```python
+import os
+JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY')
+
+```
+
