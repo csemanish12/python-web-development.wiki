@@ -81,7 +81,7 @@ Example of configuration files
 default.py
 ```python
 JWT_SECRET_KEY = 'mysecretkey'
-SQLALCHEMY_DATABASE_URI = 'postgresql://snc:csit@localhost/csit-snc'
+SQLALCHEMY_DATABASE_URI = 'postgresql://snc:csit@localhost/csit_snc'
 
 ```
 development.py
